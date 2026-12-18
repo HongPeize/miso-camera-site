@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>MISO · 审美盲选</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#101013;color:#fafaff;max-width:1440px;height:100dvh;min-height:470px;padding:max(12px,env(safe-area-inset-top)) 3vw max(12px,env(safe-area-inset-bottom));font:15px system-ui;display:flex;flex-direction:column;gap:12px}
+header,nav,main,footer{display:flex;align-items:center;gap:10px}strong{letter-spacing:1px;font-size:21px}em{font-style:normal;color:#cfb9ff}header span{margin-left:auto;font-variant-numeric:tabular-nums}progress{width:100%;height:4px;accent-color:#c0a0ff}nav,footer{justify-content:center}
+button{font:inherit;font-weight:550;cursor:pointer;border:none;border-radius:14px;background:#292930;color:inherit;padding:11px 16px;touch-action:manipulation}button:disabled{opacity:.46;cursor:default}#export{background:#ddd1ff;color:#231836}main{flex:1;min-height:0;align-items:stretch}.pair{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;padding:0;background:#1a1a1e;border:2px solid transparent}.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pair b{position:absolute;left:10px;top:10px;background:#000a;border-radius:50%;padding:5px;width:32px}.chosen{border-color:#d1b8ff;background:#43355e}.chosen b{background:#d1b8ff;color:#101013}
+p,small{text-align:center;margin:0}small,a{color:#adadb9;font-size:12px}#status{color:#d7c7ff}nav span{min-width:5em;text-align:center}dialog{background:#22222a;color:white;border:0;border-radius:20px;max-width:min(90vw,440px);text-align:center;padding:25px}dialog::backdrop{background:#000a}dialog p{margin:12px 0;line-height:1.6}
+@media(max-width:720px) and (orientation:portrait){main{flex-direction:column}body{font-size:14px;gap:8px}button{padding:10px 12px}strong{font-size:17px}}
+@media(max-height:500px){body{min-height:340px;gap:4px;padding:6px}button{padding:5px 10px}small{font-size:10px}}
+</style>
+<header><strong>MISO <em>盲选</em></strong><span id="count"></span><button id="export">分享结果</button></header>
+<progress id="progress"></progress>
+<nav><button id="prev">上一组</button><span id="number"></span><button id="next">下一组</button><button id="resume">继续未选</button></nav>
+<main><button class="pair"><img alt="照片 A"><b>A</b></button><button class="pair"><img alt="照片 B"><b>B</b></button></main>
+<footer><button id="tie">差不多</button><button id="skip">跳过</button><button id="undo">撤销</button></footer>
+<p id="status" role="status">正在载入…</p>
+<small>选择你更喜欢的调色，帮助训练 MISO 通用审美模型。<br>进度保存在当前浏览器。请把结果文件发回邀请人。<br>图片来自 <a href="https://huggingface.co/datasets/JarvisArt/MMArt-PPR10k" target="_blank" rel="noopener noreferrer">MMArt-PPR10K · Hugging Face</a></small>
+<dialog id="send"><h3>分享你的选择</h3><p id="summary"></p><p>文件只含随机编号、题号和选择。发回邀请人后，结果可用于训练 MISO 通用审美模型。</p><button id="download">下载 JSON</button> <button id="share">发送文件</button><p id="feedback"></p><button id="close">返回</button></dialog>
+<script>
+const ids='351_6,18_4,1281_3,787_5,1233_5,905_4,998_1,1650_1,100_0,428_0,290_5,1339_2,393_1,1331_2,709_0,1354_0,1097_0,141_2,1545_0,1126_2,677_3,421_1,974_1,1624_5,861_3,580_0,1161_2,1659_6,819_6,1328_2,460_6,1067_4,887_1,409_1,850_0,112_2,425_3,1167_3,1092_4,636_6,71_2,398_4,1142_0,1560_0,1162_0,1_7,1335_0,786_0,616_3,766_0,1066_6,306_7,415_0,390_0,665_0,901_3,571_0,1104_1,470_5,1542_2,806_3,126_0,269_0,328_2,640_0,1225_3,1044_1,1081_1,535_2,1337_0,420_2,976_3,700_3,303_1,595_2,274_4,592_1,1054_0,869_2,1083_3,1023_8,1648_3,919_1,1211_4,962_2,532_3,885_5,791_0,706_0,352_11,628_1,754_1,596_4,96_5,1130_0,637_0,712_0,1644_2,561_6,765_0'.split(','), base='https://huggingface.co/datasets/JarvisArt/MMArt-PPR10k/resolve/8c36f7408ca5b4e0e9ec92a3fe115191d3beca61/global/', key='miso-ppr1218-v1';
+const $=id=>document.getElementById(id), pairs=[...document.querySelectorAll('.pair')];
+let data, saved=true, pos=0, ready=false, version=0, undo=[];
+try {data=JSON.parse(localStorage.getItem(key))} catch {saved=false}
+if(!data){
+ const order=ids.slice();
+ for(let n=order.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[order[n],order[j]]=[order[j],order[n]]}
+ data={reviewer:crypto.randomUUID(),order,flip:order.map(()=>Math.random()<.5),votes:{}};
+}
+function persist(){try{localStorage.setItem(key,JSON.stringify(data));saved=true}catch{saved=false}}
+const total=()=>Object.keys(data.votes).length;
+const first=()=>Math.max(0,data.order.findIndex(id=>!data.votes[id]));
+function side(j){return Boolean(j)!==data.flip[pos]?'after':'before'}
+function message(s){$('status').textContent=s+(saved?'':' · 无法保存进度，请及时下载')}
+async function show(n){
+ pos=(n+ids.length)%ids.length;
+ const token=++version,id=data.order[pos],v=data.votes[id];
+ ready=false;
+ $('count').textContent=total()+' / '+ids.length;
+ $('progress').max=ids.length;$('progress').value=total();
+ $('number').textContent='第 '+(pos+1)+' 组';
+ $('undo').disabled=!undo.length;$('export').disabled=!total();
+ $('tie').disabled=true;
+ for(const k of ['tie','skip']) $(k).classList.toggle('chosen',v===k);
+ message('正在载入…');
+ pairs.forEach((b,j)=>{
+  b.disabled=true;b.classList.toggle('chosen',v===side(j));
+  const img=b.querySelector('img');img.style.visibility='hidden';
+  img.src=base+id+'/'+(side(j)==='before'?'before':'processed')+'.jpg';
+ });
+ try{await Promise.all(pairs.map(b=>b.querySelector('img').decode()))}
+ catch{if(token===version)message('载入失败，点「继续未选」重试或跳过');return}
+ if(token!==version)return;
+ pairs.forEach(b=>{b.querySelector('img').style.visibility='visible';b.disabled=false});
+ $('tie').disabled=false;ready=true;
+ message(total()===ids.length?'已全部完成，点右上角分享结果':'点击更喜欢的照片，或按 ← / →');
+}
+function vote(v){
+ if(!ready&&v!=='skip')return;
+ const id=data.order[pos];undo.push([pos,data.votes[id]]);data.votes[id]=v;persist();
+ let n=pos;
+ if(total()<ids.length){do{n=(n+1)%ids.length}while(data.votes[data.order[n]])}
+ show(n);
+ if(total()===ids.length)$('export').click();
+}
+pairs.forEach((b,j)=>b.onclick=()=>vote(side(j)));
+for(const k of ['tie','skip'])$(k).onclick=()=>vote(k);
+$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1);$('resume').onclick=()=>show(first());
+$('undo').onclick=()=>{const [n,v]=undo.pop(),id=data.order[n];if(v)data.votes[id]=v;else delete data.votes[id];persist();show(n)};
+document.onkeydown=e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||$('send').open)return;
+ const button={ArrowLeft:pairs[0],ArrowRight:pairs[1],' ':$('tie'),s:$('skip'),z:$('undo')}[e.key];
+ if(button){e.preventDefault();button.click()}
+};
+let file;
+$('export').onclick=()=>{
+ file=new File([JSON.stringify({round:key,reviewer:data.reviewer,votes:data.votes})],'MISO-picks-'+data.reviewer.slice(0,8)+'.json',{type:'application/json'});
+ $('summary').textContent='已处理 '+total()+' / '+ids.length+' 组，可随时继续。';
+ $('share').hidden=!navigator.canShare?.({files:[file]});
+ $('feedback').textContent='';$('send').showModal();
+};
+$('close').onclick=()=>$('send').close();
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+$('share').onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')$('feedback').textContent='请下载文件后发送'}};
+persist();show(first());
+</script></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MISO AI Camera — Photography for iPhone</title>
+<meta name="description" content="Frame a portrait with Copy Shot, choose a favorite with AI Picks, and shape the light in MISO AI Camera for iPhone.">
+<meta name="theme-color" content="#100f12">
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
+</head>
+<body id="top">
+<header class="wrap">
+<a class="logo" href="#top">MISO <b>AI</b></a>
+<nav><a href="#features" data-zh="功能">Features</a><a href="#light" data-zh="光影体验">Light studio</a><a href="#studio">AI Studio</a><a href="#privacy" data-zh="隐私">Privacy</a></nav>
+<button id="language" lang="zh-Hans">中文</button>
+</header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<div class="small"><i></i><span data-zh="iPhone 相机 · 开发中">iPhone camera · In development</span></div>
+<h1><span data-zh="你的镜头。">Your shot.</span><br><em data-zh="你的风格。">Your light.</em></h1>
+<p data-zh="从取景时的姿势引导，到拍完后的选片和打光，MISO 陪你拍出喜欢的照片。">Follow a pose in the viewfinder, find your favorite frame, then put the light exactly where you want it.</p>
+<a class="cta" href="#light"><span data-zh="试试打光">Try the light studio</span><span aria-hidden="true">↘</span></a>
+</div>
+<div class="gallery">
+<div class="prints">
+<img class="left" alt="" src="images/warm-film.jpg">
+<img class="right" alt="" src="images/neon-night-walk.jpg">
+<figure><img id="heroPhoto" src="images/japanese-airy.jpg" alt="Portrait by the sea"><div class="finder"></div><div class="readout">MISO AI <span>3:4　 1×</span></div></figure>
+</div>
+<div class="controls"><button id="prev" aria-label="Previous template">←</button><output id="look">01 / 06　Coastal air</output><button id="next" aria-label="Next template">→</button></div>
+</div>
+</section>
+<section class="wrap features" id="features">
+<div class="small" data-zh="拍摄 · 选片 · 编辑">Shoot　 /　 Select　 /　 Edit</div>
+<h2 data-zh="从构图到成片">From framing to finishing.</h2>
+<div class="columns">
+<article><img loading="lazy" src="images/seaside-breeze.jpg" alt=""><h3>Copy Shot</h3><p data-zh="选一张参考照，在取景器里对齐姿势和构图。关节位置不准时，可以手动校正。">Choose a reference and line up with its pose and framing in the viewfinder. Move individual joints to fine-tune the guide.</p></article>
+<article><img loading="lazy" src="images/mono-chic.jpg" alt=""><h3>AI Picks</h3><p data-zh="半小时内拍了很多相似照片？MISO 从每组推荐一张，所有原片都保留。">Shot the same pose a dozen times? MISO recommends one frame from each group of similar shots taken within 30 minutes. Every original stays.</p></article>
+<article><img loading="lazy" src="images/hk-retro.jpg" alt=""><h3>AI Auto</h3><p data-zh="轻点一下，在手机上比较不同增强强度和滤镜。继续微调光线与肤色，满意后另存副本。">Compare enhancement strengths and filters on your iPhone in one tap. Fine-tune light and skin tones, then save a copy.</p></article>
+</div>
+</section>
+<section class="wrap tools">
+<h2 data-zh="一个人，也能拍。">Behind the lens, solo.</h2>
+<details open><summary data-zh="构图引导与自动快门">Live composition & smart shutter</summary><p data-zh="拍人像、宠物或美食，看取景器里的目标点和水平仪来调整画面。开启自动拍摄，对准并保持稳定就能触发快门。">Frame portraits, pets and food with a floating target and a level. Turn on Auto Capture, align the frame and hold still to trigger the shutter.</p></details>
+<details><summary data-zh="3D 姿势与参考光线">3D pose & Copy Lighting</summary><p data-zh="旋转 3D 姿势示意，检查手脚的位置。参考照里的人脸清晰时，还可以参考脸部光线调整拍摄。">Rotate a 3D pose guide to check arm and leg placement. With a clear face in the reference, use Copy Lighting to guide the light on your subject.</p></details>
+<details><summary data-zh="手势、语音和相机控制键">Gesture, voice & Camera Control</summary><p data-zh="架好手机，竖起大拇指开始倒计时。也可以用中英文语音调整变焦或滤镜，用音量键拍摄，或在支持的机型上滑动相机控制键变焦。">Prop up your phone and give a thumbs-up for a countdown. Ask for a zoom or filter in English or Chinese, use a volume button to shoot, or slide Camera Control to zoom on supported devices.</p></details>
+<details><summary data-zh="导入模板与实时滤镜">Custom templates & live filters</summary><p data-zh="将喜欢的照片导入模板，提取色调、颗粒感和姿势。给模板命名，拍摄前预览滤镜，再用它拍下一组照片。">Turn a reference into a reusable look with its tones, grain and pose. Name the template, preview the filter live and use it for your next series.</p></details>
+</section>
+<section id="light" class="wrap studio">
+<div class="stage" id="stage"><img loading="lazy" src="images/mono-chic.jpg" alt="Monochrome studio portrait"><div id="beam"></div><button id="pin" aria-label="Light position. Use arrow keys to move."></button></div>
+<div>
+<div class="small" data-zh="交互演示　/　2D 打光">Interactive demo　 /　 2D Lighting</div>
+<h2 data-zh="光，随你而动。">Move the light.</h2>
+<p data-zh="在照片上拖动光点，再选一种颜色。App 内的 2D 和 3D 打光各支持最多四盏灯。">Drag the light across the portrait and pick a color. In the app, build a setup with up to four lights in either 2D or 3D.</p>
+<div id="palette" role="group" aria-label="Light color"></div>
+<label><span data-zh="强度">Strength</span><input type="range" id="strength" min="0" max="100" value="78"></label>
+<button class="reset" id="reset" data-zh="重置">Reset</button>
+<small data-zh="网页模拟单灯效果，实际成片以 App 为准。">This browser simulation illustrates one light. Results in the app vary.</small>
+</div>
+</section>
+<section class="wrap tools">
+<h2 data-zh="最后一笔，你来决定。">Your finishing touches.</h2>
+<details open><summary data-zh="MISO 审美引擎">MISO Aesthetic Engine</summary><p data-zh="增强功能会比较不同强度，检查高光和逆光。随着你保存手动调整，手机会学习你的色调、美颜和打光偏好。可随时重置个人偏好。">Enhance compares strengths and checks for blown highlights and backlit subjects. As you save manual edits, MISO learns your tone, beauty and lighting preferences on your phone. Reset them whenever you like.</p></details>
+<details><summary data-zh="人像精修与景深">Portrait retouching & depth</summary><p data-zh="分开调节磨皮、提亮和肤色冷暖。照片带有可用景深时，还能调节背景虚化。长按对比原片，完成后另存副本。">Adjust smoothing, brightness and skin warmth independently. Soften the background on photos with depth data. Hold to compare with the original before saving a copy.</p></details>
+<details><summary data-zh="贴纸与消除路人">Stickers & Erase People</summary><p data-zh="叠加多个贴纸，双指旋转缩放。在支持的设备上用 Apple Image Playground 创作。需要清理背景时，可选择云端消除路人。">Layer stickers, pinch to resize and rotate with two fingers. Create your own with Apple Image Playground on supported devices. For a cleaner background, choose cloud-based people removal.</p></details>
+</section>
+<section id="studio" class="wrap studio">
+<div><div class="small">AI STUDIO　 /　 AI AVATAR</div><h2 data-zh="一张照片，六种画风。">One photo, six styles.</h2><p data-zh="点选下方风格预览示例。App 内生成头像时，会把选中的照片发给 Google Gemini。">Choose a style to preview an example. In the app, generating an avatar sends the selected photo to Google Gemini.</p><div id="styles"></div></div>
+<img id="avatar" src="images/Anime.jpg" alt="Anime avatar example" loading="lazy">
+</section>
+<section class="wrap tools">
+<h2 data-zh="把旅行变成故事。">Share the trip.</h2>
+<p data-zh="AI Studio 可以用一组照片生成带标题和文案的拼贴，或剪成竖屏旅行短片。用 Auto Edit 让它挑片并一次制作两种作品。">Build a collage with a title and caption, or cut your travel photos into a vertical video. Auto Edit in AI Studio selects the frames and makes both.</p>
+</section>
+<section id="privacy" class="wrap privacy">
+<h2 data-zh="照片与隐私">Photos & privacy</h2>
+<details><summary data-zh="哪些处理留在手机上？">What stays on my iPhone?</summary><p data-zh="AI Auto、AI Picks 和个人修图偏好学习都在手机上运行。这个网页只用内置示例演示，无需上传照片。">AI Auto, AI Picks and learning your editing preferences run on your iPhone. This website uses built-in examples and asks for no photo uploads.</p></details>
+<details><summary data-zh="哪些功能会使用云端？">When does MISO use the cloud?</summary><p data-zh="消除路人等功能需要将图片发送到云端处理。可选的姿势训练分享与个人修图偏好分开管理。">Some tools, such as removing people, send an image for cloud processing. Optional pose training contributions are separate from your personal editing preferences.</p></details>
+<details><summary data-zh="现在可以下载吗？">Can I download MISO yet?</summary><p data-zh="MISO AI Camera 目前还在开发中，公开下载链接将在这里发布。">MISO AI Camera is in development. A public download link will appear here when available.</p></details>
+</section></main>
+<footer class="wrap"><a class="logo" href="#top">MISO <b>AI</b></a><span data-zh="模板示例为 AI 生成人像">AI-generated template portraits</span><a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a></footer>
+</body></html>

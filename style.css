@@ -92,3 +92,36 @@ article img{aspect-ratio:1/1;object-position:50% 22%}
 #light>div:last-child{grid-row:1}.studio{gap:24px}footer{font-size:11px;height:auto;padding:28px 0;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#effects{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 7%;align-items:center}
+.fx-copy{align-self:end}
+.fx-copy h2{margin-bottom:18px}
+.fx-options{align-self:start}
+#comparison{--split:36%;grid-area:1/2/3/3;width:100%;max-width:438px;justify-self:center;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:20px;isolation:isolate}
+#comparison img,#split{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#fxPhoto{clip-path:inset(0 0 0 var(--split))}
+#comparison span{position:absolute;top:16px;padding:4px 12px;border-radius:20px;font-size:13px;background:#0d0816ad;color:white}
+.fx-before{left:14px}
+#fxName{right:14px}
+.divider{position:absolute;left:var(--split);top:0;height:100%;width:2px;background:white;transform:translateX(-50%);box-shadow:0 0 5px #0005}
+.divider:after{content:'‹ ›';display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#141217;border-radius:50%;width:38px;height:38px;font:bold 22px Arial;box-shadow:0 2px 12px #0004}
+#split{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#comparison:focus-within{outline:3px solid var(--lav);outline-offset:4px}
+#fxGroups,#fxList{display:flex;flex-wrap:wrap;gap:8px}
+#fxGroups{gap:0 clamp(10px,2vw,25px);margin-bottom:20px;border-bottom:1px solid var(--line)}
+#fxGroups button{padding:10px 0;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;font-weight:600}
+#fxGroups button[aria-pressed=true]{color:var(--lav);border-color:currentColor}
+#fxList button{padding:8px 13px}
+#fxList [aria-pressed=true]{background:var(--lav);color:var(--bg)}
+.fx-options small{margin-top:22px}
+@media(max-width:780px){
+ #effects{grid-template-columns:1fr;gap:18px}
+ #comparison{grid-area:auto;max-width:min(400px,36svh)}
+ #fxGroups{justify-content:space-between;margin-bottom:14px}
+ #fxList button{font-size:13px;padding:7px 11px}
+}
+@media(max-width:430px){header nav{display:flex}}
+@media(max-width:360px){#fxGroups button{font-size:12px}}
+#split{appearance:none;-webkit-appearance:none}
+#split::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:100%}
+#split::-moz-range-thumb{width:2px;height:100%;border:0}

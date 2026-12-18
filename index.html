@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MISO AI Camera — Photography for iPhone</title>
-<meta name="description" content="Frame a portrait with Copy Shot, choose a favorite with AI Picks, and shape the light in MISO AI Camera for iPhone.">
+<meta name="description" content="Frame a portrait with Copy Shot, choose a favorite with AI Picks, and explore 21 effects in MISO AI Camera for iPhone.">
 <meta name="theme-color" content="#100f12">
 <link rel="icon" type="image/png" href="images/miso-glass.png">
 <link rel="apple-touch-icon" href="images/miso-glass.png">
-<link rel="stylesheet" href="style.css?v=glass1"><script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=fx21"><script defer src="site.js?v=fx21"></script>
 </head>
 <body id="top">
 <header class="wrap">
 <a class="logo" href="#top"><img src="images/miso-glass.png" width="40" height="40" alt=""><span>MISO <b class="neon-ai">AI</b></span></a>
-<nav><a href="#features" data-zh="功能">Features</a><a href="#light" data-zh="光影体验">Light studio</a><a href="#studio">AI Studio</a><a href="#privacy" data-zh="隐私">Privacy</a></nav>
+<nav><a href="#effects" data-zh="特效">Effects</a><a href="#features" data-zh="功能">Features</a><a href="#light" data-zh="光影体验">Light studio</a><a href="#studio">AI Studio</a><a href="#privacy" data-zh="隐私">Privacy</a></nav>
 <button id="language" lang="zh-Hans">中文</button>
 </header>
 <main>
@@ -47,6 +47,25 @@
 <details><summary data-zh="3D 姿势与参考光线">3D pose & Copy Lighting</summary><p data-zh="旋转 3D 姿势示意，检查手脚的位置。参考照里的人脸清晰时，还可以参考脸部光线调整拍摄。">Rotate a 3D pose guide to check arm and leg placement. With a clear face in the reference, use Copy Lighting to guide the light on your subject.</p></details>
 <details><summary data-zh="手势、语音和相机控制键">Gesture, voice & Camera Control</summary><p data-zh="架好手机，竖起大拇指开始倒计时。也可以用中英文语音调整变焦或滤镜，用音量键拍摄，或在支持的机型上滑动相机控制键变焦。">Prop up your phone and give a thumbs-up for a countdown. Ask for a zoom or filter in English or Chinese, use a volume button to shoot, or slide Camera Control to zoom on supported devices.</p></details>
 <details><summary data-zh="导入模板与实时滤镜">Custom templates & live filters</summary><p data-zh="将喜欢的照片导入模板，提取色调、颗粒感和姿势。给模板命名，拍摄前预览滤镜，再用它拍下一组照片。">Turn a reference into a reusable look with its tones, grain and pose. Name the template, preview the filter live and use it for your next series.</p></details>
+</section>
+<section id="effects" class="wrap">
+<div class="fx-copy">
+<div class="small" data-zh="编辑　/　特效">Edit　 /　 Effects</div>
+<h2 data-zh="一张照片，21 种效果。">One shot, 21 effects.</h2>
+<p data-zh="选一种特效，左右拖动白线，对比原片。">Pick an effect. Drag the divider to compare it with the original.</p>
+</div>
+<div id="comparison">
+<img loading="lazy" src="images/neon-night-walk.jpg" alt="">
+<img loading="lazy" id="fxPhoto" src="images/effects/digiCam.jpg" alt="Digi Cam">
+<span class="fx-before" data-zh="原片">Original</span><span id="fxName" aria-live="polite">Digi Cam</span>
+<div class="divider" aria-hidden="true"></div>
+<input type="range" value="36" min="0" max="100" id="split" aria-label="Compare with original">
+</div>
+<div class="fx-options">
+<div id="fxGroups" role="group"></div>
+<div id="fxList" role="group"></div>
+<small data-zh="样片使用 MISO 特效渲染，强度为 85%。在 App 内可单独调整强度。">Rendered with MISO at 85% strength. Fine-tune the intensity in the app.</small>
+</div>
 </section>
 <section id="light" class="wrap studio">
 <div class="stage" id="stage"><img loading="lazy" src="images/mono-chic.jpg" alt="Monochrome studio portrait"><div id="beam"></div><button id="pin" aria-label="Light position. Use arrow keys to move."></button></div>

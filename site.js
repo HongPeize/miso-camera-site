@@ -60,6 +60,119 @@ function avatar(n) {
   $('avatar').alt=zh?styles[n][1]+'头像示例':styles[n][0]+' avatar example';
   select('styles',n);
 }
+// MISO PhotoEffect identifiers also name the rendered samples.
+const effects = {
+  "digiCam": [
+    "Digi Cam",
+    "数码相机"
+  ],
+  "goldenHour": [
+    "Golden Hour",
+    "黄金时刻"
+  ],
+  "flash": [
+    "Direct Flash",
+    "直闪"
+  ],
+  "backlight": [
+    "Backlight",
+    "逆光"
+  ],
+  "dusty": [
+    "Amber Dust",
+    "琥珀旧片"
+  ],
+  "denim": [
+    "Denim",
+    "牛仔蓝"
+  ],
+  "miami": [
+    "Miami",
+    "迈阿密"
+  ],
+  "monroe": [
+    "Monroe",
+    "梦露"
+  ],
+  "yesterday": [
+    "Yesterday",
+    "昨天"
+  ],
+  "glide": [
+    "Glide",
+    "流影"
+  ],
+  "bloom": [
+    "Bloom",
+    "辉光"
+  ],
+  "halation": [
+    "Halation",
+    "胶片红晕"
+  ],
+  "starburst": [
+    "Starburst",
+    "星芒"
+  ],
+  "dreamGlow": [
+    "Dream Glow",
+    "梦幻柔焦"
+  ],
+  "motionBlur": [
+    "Motion Blur",
+    "运动模糊"
+  ],
+  "prism": [
+    "Prism",
+    "棱镜"
+  ],
+  "chromatic": [
+    "Chromatic Aberration",
+    "色散"
+  ],
+  "lightLeak": [
+    "Light Leak",
+    "漏光"
+  ],
+  "vhs": [
+    "VHS",
+    "复古录像带"
+  ],
+  "grain": [
+    "Film Grain",
+    "胶片颗粒"
+  ],
+  "dust": [
+    "Dust & Scratches",
+    "灰尘与划痕"
+  ]
+};
+const groups = [["All 21", "全部 21", ["digiCam", "goldenHour", "flash", "backlight", "dusty", "denim", "miami", "monroe", "yesterday", "glide", "bloom", "halation", "starburst", "dreamGlow", "motionBlur", "prism", "chromatic", "lightLeak", "vhs", "grain", "dust"]], ["Relight", "布光", ["goldenHour", "flash", "backlight", "digiCam", "lightLeak"]], ["Film", "胶片感", ["dusty", "yesterday", "denim", "monroe", "grain", "dust", "halation"]], ["Optical", "光学", ["bloom", "starburst", "dreamGlow", "prism", "chromatic", "motionBlur", "glide"]], ["Retro", "复古", ["vhs", "miami", "digiCam", "yesterday", "chromatic"]]];
+let group=0, effect='digiCam';
+function showEffect(id) {
+  effect=id;
+  const name=effects[id][zh?1:0];
+  $('fxName').textContent=name;
+  $('fxPhoto').alt=name;
+  $('fxPhoto').src='images/effects/'+id+'.jpg';
+  select('fxList',groups[group][2].indexOf(id));
+}
+function showGroup(n) {
+  group=n;
+  const ids=groups[n][2];
+  select('fxGroups',n);
+  $('fxList').replaceChildren(...ids.map(id=>{
+    const button=document.createElement('button');
+    button.textContent=effects[id][zh?1:0];
+    button.onclick=()=>showEffect(id);
+    return button;
+  }));
+  showEffect(ids.includes(effect)?effect:ids[0]);
+}
+$('split').oninput=()=>{
+  $('comparison').style.setProperty('--split',$('split').value+'%');
+  $('split').setAttribute('aria-valuetext',$('split').value+(zh?'% 原片':'% original'));
+};
 function language() {
   document.documentElement.lang=zh?'zh-Hans':'en';
   $('language').textContent=zh?'EN':'中文';
@@ -77,6 +190,17 @@ function language() {
     const el=document.createElement('button');
     el.textContent=zh?cn:en;el.onclick=()=>avatar(i);return el;
   }));
+  $('split').ariaLabel=zh?'对比原片':'Compare with original';
+  $('split').oninput();
+  $('fxGroups').ariaLabel=zh?'特效分类':'Effect categories';
+  $('fxList').ariaLabel=zh?'选择特效':'Choose an effect';
+  $('fxGroups').replaceChildren(...groups.map(([en,cn],n)=>{
+    const button=document.createElement('button');
+    button.textContent=zh?cn:en;
+    button.onclick=()=>showGroup(n);
+    return button;
+  }));
+  showGroup(group);
   color(tint);avatar(style);gallery();
 }
 $('language').onclick=()=>{zh=!zh;language()};

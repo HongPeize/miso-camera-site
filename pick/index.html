@@ -11,14 +11,14 @@ p,small{text-align:center;margin:0}small,a{color:#adadb9;font-size:12px}#status{
 @media(max-width:720px) and (orientation:portrait){main{flex-direction:column}body{font-size:14px;gap:8px}button{padding:10px 12px}strong{font-size:17px}}
 @media(max-height:500px){body{min-height:340px;gap:4px;padding:6px}button{padding:5px 10px}small{font-size:10px}}
 </style>
-<header><strong>MISO <em>盲选</em></strong><span id="count"></span><button id="export">分享结果</button></header>
+<header><strong>MISO <em>盲选</em></strong><span id="count"></span><button id="export">提交结果</button></header>
 <progress id="progress"></progress>
 <nav><button id="prev">上一组</button><span id="number"></span><button id="next">下一组</button><button id="resume">继续未选</button></nav>
 <main><button class="pair"><img alt="照片 A"><b>A</b></button><button class="pair"><img alt="照片 B"><b>B</b></button></main>
 <footer><button id="tie">差不多</button><button id="skip">跳过</button><button id="undo">撤销</button></footer>
 <p id="status" role="status">正在载入…</p>
-<small>选择你更喜欢的调色，帮助训练 MISO 通用审美模型。<br>进度保存在当前浏览器。请把结果文件发回邀请人。<br>图片来自 <a href="https://huggingface.co/datasets/JarvisArt/MMArt-PPR10k" target="_blank" rel="noopener noreferrer">MMArt-PPR10K · Hugging Face</a></small>
-<dialog id="send"><h3>分享你的选择</h3><p id="summary"></p><p>文件只含随机编号、题号和选择。发回邀请人后，结果可用于训练 MISO 通用审美模型。</p><button id="download">下载 JSON</button> <button id="share">发送文件</button><p id="feedback"></p><button id="close">返回</button></dialog>
+<small>选择你更喜欢的调色，帮助训练 MISO 通用审美模型。<br>进度保存在此浏览器。点「提交结果」会将随机编号、题号和选择发送到 MISO 服务器，不上传照片。<br>图片来自 <a href="https://huggingface.co/datasets/JarvisArt/MMArt-PPR10k" target="_blank" rel="noopener noreferrer">MMArt-PPR10K · Hugging Face</a></small>
+<dialog id="send"><h3 id="result"></h3><p id="feedback" role="status"></p><button id="close">返回</button></dialog>
 <script>
 const ids='351_6,18_4,1281_3,787_5,1233_5,905_4,998_1,1650_1,100_0,428_0,290_5,1339_2,393_1,1331_2,709_0,1354_0,1097_0,141_2,1545_0,1126_2,677_3,421_1,974_1,1624_5,861_3,580_0,1161_2,1659_6,819_6,1328_2,460_6,1067_4,887_1,409_1,850_0,112_2,425_3,1167_3,1092_4,636_6,71_2,398_4,1142_0,1560_0,1162_0,1_7,1335_0,786_0,616_3,766_0,1066_6,306_7,415_0,390_0,665_0,901_3,571_0,1104_1,470_5,1542_2,806_3,126_0,269_0,328_2,640_0,1225_3,1044_1,1081_1,535_2,1337_0,420_2,976_3,700_3,303_1,595_2,274_4,592_1,1054_0,869_2,1083_3,1023_8,1648_3,919_1,1211_4,962_2,532_3,885_5,791_0,706_0,352_11,628_1,754_1,596_4,96_5,1130_0,637_0,712_0,1644_2,561_6,765_0'.split(','), base='https://huggingface.co/datasets/JarvisArt/MMArt-PPR10k/resolve/8c36f7408ca5b4e0e9ec92a3fe115191d3beca61/global/', key='miso-ppr1218-v1';
 const $=id=>document.getElementById(id), pairs=[...document.querySelectorAll('.pair')];
@@ -33,7 +33,7 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(data));saved=true
 const total=()=>Object.keys(data.votes).length;
 const first=()=>Math.max(0,data.order.findIndex(id=>!data.votes[id]));
 function side(j){return Boolean(j)!==data.flip[pos]?'after':'before'}
-function message(s){$('status').textContent=s+(saved?'':' · 无法保存进度，请及时下载')}
+function message(s){$('status').textContent=s+(saved?'':' · 无法保存进度，请及时提交')}
 async function show(n){
  pos=(n+ids.length)%ids.length;
  const token=++version,id=data.order[pos],v=data.votes[id];
@@ -41,7 +41,7 @@ async function show(n){
  $('count').textContent=total()+' / '+ids.length;
  $('progress').max=ids.length;$('progress').value=total();
  $('number').textContent='第 '+(pos+1)+' 组';
- $('undo').disabled=!undo.length;$('export').disabled=!total();
+ $('undo').disabled=!undo.length;updateSubmit();
  $('tie').disabled=true;
  for(const k of ['tie','skip']) $(k).classList.toggle('chosen',v===k);
  message('正在载入…');
@@ -55,7 +55,7 @@ async function show(n){
  if(token!==version)return;
  pairs.forEach(b=>{b.querySelector('img').style.visibility='visible';b.disabled=false});
  $('tie').disabled=false;ready=true;
- message(total()===ids.length?'已全部完成，点右上角分享结果':'点击更喜欢的照片，或按 ← / →');
+ message(data.sent===snapshot()?'已提交，修改后可重新提交':total()===ids.length?'已全部完成，点右上角提交结果':'点击更喜欢的照片，或按 ← / →');
 }
 function vote(v){
  if(!ready&&v!=='skip')return;
@@ -63,7 +63,7 @@ function vote(v){
  let n=pos;
  if(total()<ids.length){do{n=(n+1)%ids.length}while(data.votes[data.order[n]])}
  show(n);
- if(total()===ids.length)$('export').click();
+
 }
 pairs.forEach((b,j)=>b.onclick=()=>vote(side(j)));
 for(const k of ['tie','skip'])$(k).onclick=()=>vote(k);
@@ -74,15 +74,39 @@ document.onkeydown=e=>{
  const button={ArrowLeft:pairs[0],ArrowRight:pairs[1],' ':$('tie'),s:$('skip'),z:$('undo')}[e.key];
  if(button){e.preventDefault();button.click()}
 };
-let file;
-$('export').onclick=()=>{
- file=new File([JSON.stringify({round:key,reviewer:data.reviewer,votes:data.votes})],'MISO-picks-'+data.reviewer.slice(0,8)+'.json',{type:'application/json'});
- $('summary').textContent='已处理 '+total()+' / '+ids.length+' 组，可随时继续。';
- $('share').hidden=!navigator.canShare?.({files:[file]});
- $('feedback').textContent='';$('send').showModal();
-};
+const endpoint='https://miso-pick-receiver.vigilantparakeet9.chatgpt.site/submit';
+let sending=false;
+function snapshot(){return JSON.stringify(data.votes)}
+function updateSubmit(){
+ const same=data.sent===snapshot();
+ $('export').disabled=sending||!total()||same;
+ $('export').textContent=sending?'提交中…':same?'已提交':data.sent?'更新结果':'提交结果';
+}
 $('close').onclick=()=>$('send').close();
-$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
-$('share').onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')$('feedback').textContent='请下载文件后发送'}};
+$('export').onclick=async()=>{
+ if(sending||!total())return;
+ sending=true;updateSubmit();
+ const votes=snapshot(),count=total();
+ data.revision=Math.max(Date.now(),(data.revision||0)+1);
+ persist();
+ const revision=data.revision;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const response=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+    signal:controller.signal,body:JSON.stringify({round:key,reviewer:data.reviewer,revision,votes:JSON.parse(votes)})});
+  if(!response.ok)throw Error();
+  const receipt=await response.json();
+  if(!receipt.ok||receipt.count!==count||receipt.revision!==revision)throw Error();
+  data.sent=votes;persist();
+  $('result').textContent='提交成功';
+  $('feedback').textContent='已收到 '+count+' 组选择，谢谢你！'+(votes!==snapshot()?'刚刚有新修改，请再次提交。':count<ids.length?'可以继续选图，再提交会更新之前的结果。':'');
+  message(votes===snapshot()?'已提交，修改后可重新提交':'新修改尚未提交');
+ }catch{
+  $('result').textContent='暂未确认收到';
+  $('feedback').textContent='请保持页面打开，检查网络后重试。重复提交不会增加票数。';
+ }finally{
+  clearTimeout(timer);sending=false;updateSubmit();$('send').showModal();
+ }
+};
 persist();show(first());
 </script></html>

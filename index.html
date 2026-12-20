@@ -3,49 +3,65 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MISO AI Camera — Photography for iPhone</title>
-<meta name="description" content="Frame a portrait with Copy Shot, choose a favorite with AI Picks, and explore 21 effects in MISO AI Camera for iPhone.">
+<meta name="description" content="Meet your iPhone camera assistant. Explore voice shortcuts, restaurant poses, live beauty, AI Pick, 21 effects and interactive lighting in MISO AI Camera.">
 <meta name="theme-color" content="#100f12">
 <link rel="icon" type="image/png" href="images/miso-glass.png">
 <link rel="apple-touch-icon" href="images/miso-glass.png">
-<link rel="stylesheet" href="style.css?v=fx21"><script defer src="site.js?v=fx21"></script>
+<link rel="stylesheet" href="style.css?v=agent2"><script defer src="site.js?v=agent2"></script>
 </head>
 <body id="top">
 <header class="wrap">
 <a class="logo" href="#top"><img src="images/miso-glass.png" width="40" height="40" alt=""><span>MISO <b class="neon-ai">AI</b></span></a>
-<nav><a href="#effects" data-zh="特效">Effects</a><a href="#features" data-zh="功能">Features</a><a href="#light" data-zh="光影体验">Light studio</a><a href="#studio">AI Studio</a><a href="#privacy" data-zh="隐私">Privacy</a></nav>
+<nav><a href="#poses" data-zh="姿势">Copy Shot</a><a href="#effects" data-zh="特效">Effects</a><a href="#features" data-zh="功能">Features</a><a href="#light" data-zh="打光">Lighting</a><a href="#studio">AI Studio</a><a href="#privacy" data-zh="隐私">Privacy</a></nav>
 <button id="language" lang="zh-Hans">中文</button>
 </header>
 <main>
 <section class="hero wrap">
 <div class="intro">
 <div class="small"><i></i><span data-zh="iPhone 相机 · 开发中">iPhone camera · In development</span></div>
-<h1><span data-zh="你的镜头。">Your shot.</span><br><em data-zh="你的风格。">Your light.</em></h1>
-<p data-zh="从取景时的姿势引导，到拍完后的选片和打光，MISO 陪你拍出喜欢的照片。">Follow a pose in the viewfinder, find your favorite frame, then put the light exactly where you want it.</p>
-<a class="cta" href="#light"><span data-zh="试试打光">Try the light studio</span><span aria-hidden="true">↘</span></a>
+<h1><span data-zh="你来指挥。">You ask.</span><br><em data-zh="MISO 拍。">MISO shoots.</em></h1>
+<p data-zh="轻点助手说出拍摄指令，长按输入文字或使用快捷指令。从自拍倒计时到修图，交给 MISO。">Tap your assistant to speak, or hold for typing and shortcuts. Ask for a closer shot, a film look or a three-second timer.</p>
+<div class="pets" role="group" aria-label="MISO AI">
+<button aria-pressed="true"><span class="pet"></span>Miso</button>
+<button aria-pressed="false"><span class="pet dog"></span>Mocha</button>
+<button aria-pressed="false"><span class="pet rabbit"></span>Yuki</button>
+</div>
+<div class="commands"><button data-zh="放大到 2 倍">Zoom to 2×</button><button data-zh="暖调胶片">Warm film</button><button data-zh="3 秒后拍照">3s timer</button></div>
+<small data-zh="点击指令试试看 · 网页演示不使用麦克风或相机">Try a command above · Demo only, no camera or mic access</small>
 </div>
 <div class="gallery">
 <div class="prints">
 <img class="left" alt="" src="images/warm-film.jpg">
 <img class="right" alt="" src="images/neon-night-walk.jpg">
-<figure><img id="heroPhoto" src="images/japanese-airy.jpg" alt="Portrait by the sea"><div class="finder"></div><div class="readout"><span>MISO <b class="neon-ai">AI</b></span> <span>3:4　 1×</span></div></figure>
+<figure><img id="heroPhoto" src="images/japanese-airy.jpg" alt="Portrait by the sea"><div class="finder"></div><span id="count" role="status"></span><div class="readout"><span>MISO <b class="neon-ai">AI</b></span> <span id="zoom">3:4　 1×</span></div></figure><div class="buddy"><span class="pet"></span><strong id="petName">Miso</strong></div>
 </div>
 <div class="controls"><button id="prev" aria-label="Previous template">←</button><output id="look">01 / 06　Coastal air</output><button id="next" aria-label="Next template">→</button></div>
 </div>
 </section>
+<section class="wrap" id="poses">
+<div class="small" data-zh="跟拍模板　 /　 餐厅系列">Copy Shot　 /　 At the table</div>
+<h2 data-zh="手往哪儿放？">What do I do with my hands?</h2>
+<p data-zh="挑一个姿势看动作提示。在 MISO 的取景器里，跟着轮廓调整姿势和构图。">Choose a pose for a tip. In MISO, follow the outline in the viewfinder to match the pose and framing.</p>
+<div class="poses"><button aria-pressed="true" aria-controls="posingTip" data-en-tip="Rest both elbows on the table and stack your hands under your chin." data-cn-tip="双肘撑桌，手掌交叠，下巴轻放在指尖。"><img loading="lazy" width="540" height="720" src="images/trend-restaurant-chin.jpg" alt=""><span data-zh="双手托腮">Chin on Hands</span></button>
+<button aria-pressed="false" aria-controls="posingTip" data-en-tip="Turn toward the window with the cup below your chin and the other arm on the table." data-cn-tip="身体朝向窗边，杯口停在下巴下方，另一只手平放桌上。"><img loading="lazy" width="540" height="720" src="images/trend-restaurant-cup.jpg" alt=""><span data-zh="侧身端杯">Window Sip</span></button>
+<button aria-pressed="false" aria-controls="posingTip" data-en-tip="Cup your cheek and lift a dessert fork beside your face. Look at the lens." data-cn-tip="一手轻托脸颊，另一手把甜品叉举到脸侧，看镜头。"><img loading="lazy" width="540" height="720" src="images/trend-restaurant-fork.jpg" alt=""><span data-zh="托脸举叉">Dessert Flash</span></button>
+<button aria-pressed="false" aria-controls="posingTip" data-en-tip="Cross your left leg over your right and extend your feet diagonally. Rest your right arm on the table." data-cn-tip="侧坐，左腿搭在右腿上，脚尖斜向前伸，右臂搭桌。"><img loading="lazy" width="540" height="720" src="images/trend-restaurant-terrace.jpg" alt=""><span data-zh="侧坐交腿">Terrace Cross</span></button>
+</div><p id="posingTip" aria-live="polite"></p></section>
 <section class="wrap features" id="features">
 <div class="small" data-zh="拍摄 · 选片 · 编辑">Shoot　 /　 Select　 /　 Edit</div>
 <h2 data-zh="从构图到成片">From framing to finishing.</h2>
 <div class="columns">
-<article><img loading="lazy" src="images/seaside-breeze.jpg" alt=""><h3>Copy Shot</h3><p data-zh="选一张参考照，在取景器里对齐姿势和构图。关节位置不准时，可以手动校正。">Choose a reference and line up with its pose and framing in the viewfinder. Move individual joints to fine-tune the guide.</p></article>
-<article><img loading="lazy" src="images/mono-chic.jpg" alt=""><h3>AI Picks</h3><p data-zh="半小时内拍了很多相似照片？MISO 从每组推荐一张，所有原片都保留。">Shot the same pose a dozen times? MISO recommends one frame from each group of similar shots taken within 30 minutes. Every original stays.</p></article>
-<article><img loading="lazy" src="images/hk-retro.jpg" alt=""><h3>AI Auto</h3><p data-zh="轻点一下，在手机上比较不同增强强度和滤镜。继续微调光线与肤色，满意后另存副本。">Compare enhancement strengths and filters on your iPhone in one tap. Fine-tune light and skin tones, then save a copy.</p></article>
+<article><img loading="lazy" src="images/seaside-breeze.jpg" alt=""><h3 data-zh="实时美颜">Live Beauty</h3><p data-zh="取景时预览 AI 美颜，单独调整肤质、肤色和脸型。轻点已选项目，看看关掉它的效果。">Preview AI Beauty before the shutter. Adjust skin texture, tone and face shape separately. Tap the selected control to see the difference.</p></article>
+<article><img loading="lazy" src="images/mono-chic.jpg" alt=""><h3>AI Pick</h3><p data-zh="几张连拍拿不定主意？选中想比较的照片，让 MISO 在手机上推荐一张。也可以改选你的最爱，原片全部保留。">Torn between similar shots? Select the photos to compare. MISO recommends one on your iPhone. Override the pick anytime and keep every original.</p></article>
+<article><img loading="lazy" src="images/hk-retro.jpg" alt=""><h3>AI Auto</h3><p data-zh="一键调整明暗、调色、美颜和打光。再点一次撤销，或继续微调后另存副本。">Balance exposure, color, beauty and lighting in one tap. Tap again to undo, or fine-tune the result and save a copy.</p></article>
 </div>
 </section>
 <section class="wrap tools">
 <h2 data-zh="一个人，也能拍。">Behind the lens, solo.</h2>
-<details open><summary data-zh="构图引导与自动快门">Live composition & smart shutter</summary><p data-zh="拍人像、宠物或美食，看取景器里的目标点和水平仪来调整画面。开启自动拍摄，对准并保持稳定就能触发快门。">Frame portraits, pets and food with a floating target and a level. Turn on Auto Capture, align the frame and hold still to trigger the shutter.</p></details>
+<details open><summary data-zh="构图引导与自动快门">Live composition & smart shutter</summary><p data-zh="拍人像、宠物或美食，看取景器里的目标点和倾斜指示线来调整画面。开启自动拍摄，对准并保持稳定就能触发快门。">Frame portraits, pets and food with a target and a tilt guide. Turn on Auto Capture, align the frame and hold still to trigger the shutter.</p></details>
 <details><summary data-zh="3D 姿势与参考光线">3D pose & Copy Lighting</summary><p data-zh="旋转 3D 姿势示意，检查手脚的位置。参考照里的人脸清晰时，还可以参考脸部光线调整拍摄。">Rotate a 3D pose guide to check arm and leg placement. With a clear face in the reference, use Copy Lighting to guide the light on your subject.</p></details>
 <details><summary data-zh="手势、语音和相机控制键">Gesture, voice & Camera Control</summary><p data-zh="架好手机，竖起大拇指开始倒计时。也可以用中英文语音调整变焦或滤镜，用音量键拍摄，或在支持的机型上滑动相机控制键变焦。">Prop up your phone and give a thumbs-up for a countdown. Ask for a zoom or filter in English or Chinese, use a volume button to shoot, or slide Camera Control to zoom on supported devices.</p></details>
+<details><summary data-zh="附近与全球打卡点">Photo Spots & directions</summary><p data-zh="探索附近和全球热门景点，用苹果地图或 Google 地图导航。选定景点后，MISO 会为取景器调整色调和亮度。">Explore nearby spots and global landmarks. Get directions in Apple Maps or Google Maps, then try a look with color and brightness adapted to the spot.</p></details>
 <details><summary data-zh="导入模板与实时滤镜">Custom templates & live filters</summary><p data-zh="将喜欢的照片导入模板，提取色调、颗粒感和姿势。给模板命名，拍摄前预览滤镜，再用它拍下一组照片。">Turn a reference into a reusable look with its tones, grain and pose. Name the template, preview the filter live and use it for your next series.</p></details>
 </section>
 <section id="effects" class="wrap">
@@ -82,8 +98,9 @@
 <section class="wrap tools">
 <h2 data-zh="最后一笔，你来决定。">Your finishing touches.</h2>
 <details open><summary data-zh="MISO 审美引擎">MISO Aesthetic Engine</summary><p data-zh="增强功能会比较不同强度，检查高光和逆光。随着你保存手动调整，手机会学习你的色调、美颜和打光偏好。可随时重置个人偏好。">Enhance compares strengths and checks for blown highlights and backlit subjects. As you save manual edits, MISO learns your tone, beauty and lighting preferences on your phone. Reset them whenever you like.</p></details>
-<details><summary data-zh="人像精修与景深">Portrait retouching & depth</summary><p data-zh="分开调节磨皮、提亮和肤色冷暖。照片带有可用景深时，还能调节背景虚化。长按对比原片，完成后另存副本。">Adjust smoothing, brightness and skin warmth independently. Soften the background on photos with depth data. Hold to compare with the original before saving a copy.</p></details>
-<details><summary data-zh="贴纸与消除路人">Stickers & Erase People</summary><p data-zh="叠加多个贴纸，双指旋转缩放。在支持的设备上用 Apple Image Playground 创作。需要清理背景时，可选择云端消除路人。">Layer stickers, pinch to resize and rotate with two fingers. Create your own with Apple Image Playground on supported devices. For a cleaner background, choose cloud-based people removal.</p></details>
+<details><summary data-zh="裁剪与扩图">Crop & Extend</summary><p data-zh="选择画幅，双指放大裁剪，缩小向外延展画面。">Pick an aspect ratio. Pinch out to crop or pinch in to extend the frame.</p></details>
+<details><summary data-zh="文字、贴纸、边框与水印">Text, stickers, frames & watermarks</summary><p data-zh="在照片上编辑中文字体和颜色，让文字藏到人物身后，再搭配拍立得边框。用 MISO 相机拍摄的照片会带有彩虹色品牌水印。">Edit text on the photo, tuck letters behind your subject and add an instant-film frame. Photos shot with MISO carry a rainbow MISO AI watermark.</p></details>
+<details><summary data-zh="背景与人像">Backgrounds & portraits</summary><p data-zh="单独换背景，或把抠出的人像保存成贴纸。需要清理画面时，还可以使用云端消除路人。">Change the background or save a portrait cutout as a sticker. For a busy scene, use cloud processing to remove bystanders.</p></details>
 </section>
 <section id="studio" class="wrap studio">
 <div><div class="small">AI STUDIO　 /　 AI AVATAR</div><h2 data-zh="一张照片，六种画风。">One photo, six styles.</h2><p data-zh="点选下方风格预览示例。App 内生成头像时，会把选中的照片发给 Google Gemini。">Choose a style to preview an example. In the app, generating an avatar sends the selected photo to Google Gemini.</p><div id="styles"></div></div>
@@ -95,8 +112,9 @@
 </section>
 <section id="privacy" class="wrap privacy">
 <h2 data-zh="照片与隐私">Photos & privacy</h2>
-<details><summary data-zh="哪些处理留在手机上？">What stays on my iPhone?</summary><p data-zh="AI Auto、AI Picks 和个人修图偏好学习都在手机上运行。这个网页只用内置示例演示，无需上传照片。">AI Auto, AI Picks and learning your editing preferences run on your iPhone. This website uses built-in examples and asks for no photo uploads.</p></details>
-<details><summary data-zh="哪些功能会使用云端？">When does MISO use the cloud?</summary><p data-zh="消除路人等功能需要将图片发送到云端处理。可选的姿势训练分享与个人修图偏好分开管理。">Some tools, such as removing people, send an image for cloud processing. Optional pose training contributions are separate from your personal editing preferences.</p></details>
+<details><summary data-zh="哪些功能在本机运行？">What runs on my iPhone?</summary><p data-zh="AI Pick、AI Auto 和个人偏好学习都在本机运行。可使用游客模式，登录后可同步助手和审美偏好。">AI Pick, AI Auto and personal preference learning run on your iPhone. Use guest mode or sign in to sync your assistant and aesthetic preferences.</p></details>
+<details><summary data-zh="什么时候使用云端？">When does MISO use the cloud?</summary><p data-zh="自动模式优先本机处理，部分请求使用 Apple 或 Google 服务。生成头像和消除路人会发送所选图片。仅本机 AI 模式会禁用云端 AI，在线搜图单独运行。">Auto prefers local processing. Some requests use Apple or Google services. Avatar generation and people removal send the selected image for processing. Local AI Only disables cloud AI. Online photo search is separate.</p></details>
+<details><summary data-zh="如何控制训练数据分享？">What can I share for training?</summary><p data-zh="开启「设置 → 数据收集」后，新的编辑参数、拍摄设置、姿势校正和 AI 对话（含语音转写）可用于训练，不上传照片或录音用于训练。关闭后清空待上传记录，仅本机 AI 模式下暂停上传。">Opt in under Settings → Data Collection to share new edit and camera settings, pose corrections and AI chats including voice transcripts. Photos and audio are excluded from training uploads. Turning sharing off clears pending uploads. Local AI Only pauses them.</p></details>
 <details><summary data-zh="现在可以下载吗？">Can I download MISO yet?</summary><p data-zh="MISO AI Camera 目前还在开发中，公开下载链接将在这里发布。">MISO AI Camera is in development. A public download link will appear here when available.</p></details>
 </section></main>
 <footer class="wrap"><a class="logo" href="#top"><img src="images/miso-glass.png" width="40" height="40" alt=""><span>MISO <b class="neon-ai">AI</b></span></a><span data-zh="模板示例为 AI 生成人像">AI-generated template portraits</span><a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a></footer>

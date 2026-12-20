@@ -125,3 +125,40 @@ article img{aspect-ratio:1/1;object-position:50% 22%}
 #split{appearance:none;-webkit-appearance:none}
 #split::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:100%}
 #split::-moz-range-thumb{width:2px;height:100%;border:0}
+
+/* Companion and command preview */
+.hero h1{font-size:clamp(46px,6.55vw,86px)}
+.hero p{max-width:39ch}
+.pets,.commands{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 12px}
+.commands{margin:0 0 14px}
+.pets button,.commands button{display:flex;align-items:center;gap:7px;padding:9px 14px}
+.pets button{padding:5px 13px 5px 5px}
+.pets button[aria-pressed=true],.commands button[aria-pressed=true]{border-color:var(--lav);background:#c4afff22}
+.commands button{background:var(--ink);color:var(--bg);font-weight:600}
+.commands button:hover,.commands button[aria-pressed=true]{background:var(--lav)}
+.pet{display:block;width:34px;aspect-ratio:1;background:black url(images/companions.jpg) var(--mood,0%) var(--animal,0%) / 300% 300% no-repeat;border-radius:50%}
+.dog{--animal:50%}.rabbit{--animal:100%}
+.buddy{position:absolute;top:6%;transform-origin:top;left:50%;transform:translate(-50%,-75%);display:grid;justify-items:center}
+.buddy .pet{width:clamp(42px,4.8vw,65px);box-shadow:0 0 0 1px #fff9,0 2px 12px #0005}
+.buddy strong{border-radius:20px;padding:2px 10px;background:#17131ddd;border:1px solid #fff3;font-size:12px;margin-top:-4px}
+#count{position:absolute;inset:0;display:grid;place-items:center;font-size:70px;font-weight:bold;color:white;text-shadow:0 2px 18px #0008}
+#heroPhoto{border-radius:0}
+.poses{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0 16px}
+.poses button{border:none;border-radius:14px;padding:0;font-size:17px;font-weight:600}
+.poses img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:12px}
+.poses button[aria-pressed=true]{color:var(--lav)}
+.poses button[aria-pressed=true] img{outline:2px solid var(--lav);outline-offset:4px}
+#poses p{max-width:66ch}
+#posingTip{min-height:3.2em;border-left:2px solid var(--lav);padding-left:16px;align-content:center}
+@media(max-width:960px){nav{gap:14px}}
+@media(max-width:780px){
+ .pets,.commands{justify-content:center;gap:6px}
+ .pets button,.commands button{font-size:13px;padding-right:9px}
+ .commands button{padding:10px}
+ .hero h1{font-size:clamp(48px,12vw,76px)}
+ .poses{grid-template-columns:1fr 1fr;gap:18px 14px}
+ .poses button{font-size:15px}
+ .intro small{max-width:36ch}
+}
+@media(max-width:375px){.pet{width:26px}.pets button,.commands button{font-size:12px;padding:6px;gap:4px}}
+@media(max-width:780px){.hero{gap:54px}.buddy{top:5%}.intro p{text-wrap:pretty}}

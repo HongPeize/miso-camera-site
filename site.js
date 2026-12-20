@@ -16,6 +16,7 @@ const styles = [['Anime','动漫'],['Manga','漫画'],['Chibi','Q 版'],['Waterc
 let zh = navigator.language.startsWith('zh'), slide = 0, tint = 0, style = 0;
 const copy = [...document.querySelectorAll('[data-zh]')].map(el=>[el,el.textContent]);
 function gallery(offset=0) {
+  if(offset) resetDemo();
   slide=(slide+offset+looks.length)%looks.length;
   const photo = n => 'images/'+looks[(slide+n+looks.length)%looks.length][0]+'.jpg';
   document.querySelector('.left').src=photo(-1);
@@ -173,7 +174,56 @@ $('split').oninput=()=>{
   $('comparison').style.setProperty('--split',$('split').value+'%');
   $('split').setAttribute('aria-valuetext',$('split').value+(zh?'% 原片':'% original'));
 };
+const all = selector => [...document.querySelectorAll(selector)];
+const pets = all('.pets button'), commands = all('.commands button'), poses = all('.poses button');
+let timer, poseIndex = 0;
+function markChoice(buttons,index) {
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+}
+function resetDemo(){
+  clearInterval(timer);
+  $('count').textContent='';
+  $('heroPhoto').style.transform='';
+  $('heroPhoto').style.filter='';
+  $('zoom').textContent='3:4　 1×';
+  document.querySelector('.buddy').style.removeProperty('--mood');
+  markChoice(commands,-1);
+}
+pets.forEach((button,i)=>button.onclick=()=>{
+  markChoice(pets,i);
+  document.querySelector('.buddy .pet').className=button.firstElementChild.className;
+  $('petName').textContent=button.textContent;
+});
+commands.forEach((button,i)=>button.onclick=()=>{
+  const active=button.getAttribute('aria-pressed')==='true';
+  resetDemo();
+  if(active) return;
+  markChoice(commands,i);
+  document.querySelector('.buddy').style.setProperty('--mood', i===2?'100%':'50%');
+  if(i===0){
+    $('heroPhoto').style.transform='scale(2)';
+    $('zoom').textContent='3:4　 2×';
+  }else if(i===1){
+    $('heroPhoto').style.filter='sepia(.44) saturate(1.35) contrast(1.08)';
+  }else{
+    let seconds=3;
+    $('count').textContent=seconds;
+    timer=setInterval(()=>{
+      seconds--;
+      if(seconds<0) return resetDemo();
+      $('count').textContent=seconds||'✓';
+    },1000);
+  }
+});
+function poseTip(i) {
+  poseIndex=i;
+  markChoice(poses,i);
+  $('posingTip').textContent=poses[i].dataset[zh?'cnTip':'enTip'];
+}
+poses.forEach((button,i)=>button.onclick=()=>poseTip(i));
 function language() {
+  poseTip(poseIndex);
+  document.title=zh?'MISO AI 相机｜你的 iPhone 摄影助手':'MISO AI Camera — Photography for iPhone';
   document.documentElement.lang=zh?'zh-Hans':'en';
   $('language').textContent=zh?'EN':'中文';
   $('language').lang=zh?'en':'zh-Hans';
